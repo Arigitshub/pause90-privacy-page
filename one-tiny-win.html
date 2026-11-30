@@ -156,23 +156,11 @@
     .cta:focus-visible, .secondary:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #2f9f9a; outline-offset: 4px; }
     .micro { margin: 13px 0 0; color: var(--muted); font-size: .86rem; }
 
-    .product-card {
-      position: relative;
-      overflow: hidden;
-      min-height: 440px;
-      padding: 30px;
-      border-radius: 30px;
-      color: white;
-      background: var(--navy);
-      box-shadow: var(--shadow);
-    }
-    .product-card::before, .product-card::after { position: absolute; border-radius: 50%; content: ""; }
-    .product-card::before { width: 220px; height: 220px; top: -92px; right: -62px; background: var(--mint); }
-    .product-card::after { width: 160px; height: 160px; bottom: -78px; left: -54px; background: var(--coral); }
-    .mini { position: relative; z-index: 1; color: var(--mint); font-size: .78rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
-    .card-title { position: relative; z-index: 1; margin: 64px 0 0; color: white; font-size: 3.05rem; line-height: .94; }
-    .mantra { position: relative; z-index: 1; margin-top: 25px; color: var(--gold); font-size: .83rem; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
-    .card-copy { position: relative; z-index: 1; max-width: 290px; margin: 28px 0 0; color: #cad4e2; }
+    .worksheet-preview { margin: 0; padding: clamp(14px, 3vw, 26px); border-radius: 22px; background: var(--mint); }
+    .worksheet-preview a { display: block; color: var(--navy); text-decoration: none; }
+    .worksheet-preview img { display: block; width: 100%; max-width: 355px; height: auto; margin: auto; border: 1px solid var(--line); border-radius: 8px; background: white; }
+    .worksheet-preview figcaption { margin-top: 10px; color: var(--ink); font-size: .9rem; text-align: center; }
+    .preview-link { display: inline-block; margin-top: 10px; color: var(--navy); text-underline-offset: 3px; font-size: .9rem; }
 
     .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 68px; }
     .fact { padding: 23px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.74); }
@@ -229,7 +217,7 @@
       main { padding-top: 28px; }
       .hero, .inside { grid-template-columns: 1fr; }
       .hero { gap: 38px; }
-      .product-card { min-height: 390px; }
+      .worksheet-preview img { max-width: 300px; }
       .facts, .steps, .tiers { grid-template-columns: 1fr; }
       .facts, .sample, .inside, .compare, .close { margin-top: 48px; }
       .cta-row, .cta, .secondary { width: 100%; }
@@ -259,20 +247,21 @@
       <div>
         <p class="eyebrow">$3 mini edition - Digital PDF</p>
         <h1 id="hero-title">One<br><span class="accent">Tiny Win.</span></h1>
-        <p class="lede">A complete 90-second reset for choosing one useful next action when your mind feels noisy, stuck, or scattered.</p>
+        <p class="lede">“Clean the kitchen” can wait. Pick up one mug. This five-page workbook helps you find a first move that small when a task feels too big to start.</p>
         <div class="cta-row">
-          <a class="cta checkout" href="https://buy.stripe.com/5kQaEX1CsdPXgwAgt4dAk07">Get the routine + worksheets — $3</a>
+          <a class="cta checkout" href="https://buy.stripe.com/5kQaEX1CsdPXgwAgt4dAk07">Get the five-page PDF · $3</a>
           <a class="secondary" href="https://github.com/Arigitshub/pause90-privacy-page/releases/download/v1.0.0/Pause90_One_Tiny_Win_Sample_v1.pdf">Download free sample</a>
         </div>
-        <p class="micro">One-time payment. No subscription. Five-page PDF.</p>
+        <p class="micro">Pay once through Stripe. Download your PDF after payment. Sold by Zencore.</p>
+        <a class="preview-link" href="#worksheet-preview">See an actual worksheet before you buy ↓</a>
       </div>
 
-      <aside class="product-card" aria-label="Pause90 One Tiny Win summary">
-        <span class="mini">Pause90 - Mini edition</span>
-        <h2 class="card-title">One<br>Tiny Win</h2>
-        <p class="mantra">Soften. Notice. Choose.</p>
-        <p class="card-copy">Use this in the messy moment. Good-enough is the point.</p>
-      </aside>
+      <figure class="worksheet-preview" id="worksheet-preview">
+        <a href="one-tiny-win-preview.png" aria-label="Enlarge the Tiny Step Sizer worksheet">
+          <img src="one-tiny-win-preview.png" alt="Tiny Step Sizer worksheet with examples of smaller first steps and space to write your own." width="796" height="1030">
+        </a>
+        <figcaption>Page 3 of 5 · Tiny Step Sizer · Tap the page to enlarge</figcaption>
+      </figure>
     </section>
 
     <section class="facts" aria-label="Purchase details">
@@ -293,7 +282,7 @@
     <section class="sample" aria-labelledby="sample-title">
       <p class="eyebrow">Useful free sample</p>
       <h2 id="sample-title">Try the 10-second micro-start.</h2>
-      <p class="sample-intro">This is intentionally smaller than the paid routine, but it should still help you begin one moment.</p>
+      <p class="sample-intro">Try these three steps with a task you have been putting off.</p>
       <div class="steps">
         <article class="step"><span>1</span><strong>Drop</strong><p>Let your shoulders soften.</p></article>
         <article class="step"><span>2</span><strong>Feel</strong><p>Notice one point of support.</p></article>
@@ -310,8 +299,8 @@
     <section class="inside" aria-labelledby="inside-title">
       <div>
         <p class="eyebrow">Inside the $3 PDF</p>
-        <h2 id="inside-title">One narrow promise, fully delivered.</h2>
-        <p>The mini edition is complete by itself. It is not a teaser with the useful part removed.</p>
+        <h2 id="inside-title">What you can use again tomorrow</h2>
+        <p>Keep the pocket card on your phone, or print the worksheets and fill them in by hand. The tracker has space for seven tries.</p>
       </div>
       <ul>
         <li>The complete 90-second Soften - Notice - Choose routine</li>
@@ -322,14 +311,6 @@
       </ul>
     </section>
 
-    <section class="inside" aria-labelledby="preview-title">
-      <div><p class="eyebrow">Actual page preview</p><h2 id="preview-title">See what you are buying.</h2>
-      <p>This is page 3 of the finished five-page PDF: the Tiny Step Sizer. The download also contains the 90-second routine, seven-use tracker and pocket card.</p>
-      <p><strong>For you if:</strong> you want a short, reusable worksheet for choosing a next action, without another app or account.</p>
-      <p><strong>Start free if:</strong> you only want to try the idea. <a href="https://github.com/Arigitshub/pause90-privacy-page/releases/download/v1.0.0/Pause90_One_Tiny_Win_Sample_v1.pdf">Open the two-page sample</a>; no email required.</p>
-      <p>Read it on your phone or print it for yourself. This is a static PDF, not an interactive app, coaching service or treatment.</p></div>
-      <figure style="margin:0"><a href="one-tiny-win-preview.png"><img src="one-tiny-win-preview.png" alt="Actual Tiny Step Sizer page showing large tasks reduced to small visible actions, with space to write your own." width="796" height="1030" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px"></a><figcaption class="micro">Page 3 of 5. Tap to enlarge.</figcaption></figure>
-    </section>
     <section class="compare" aria-labelledby="compare-title">
       <p class="eyebrow">Choose the right size</p>
       <h2 id="compare-title">Start tiny or go deeper.</h2>
